@@ -1,3 +1,10 @@
+import branchJakarta from "@/assets/branch-jakarta.jpg";
+import branchBandung from "@/assets/branch-bandung.jpg";
+import branchSurabaya from "@/assets/branch-surabaya.jpg";
+import branchYogyakarta from "@/assets/branch-yogyakarta.jpg";
+import branchMedan from "@/assets/branch-medan.jpg";
+import branchMakassar from "@/assets/branch-makassar.jpg";
+
 export type Branch = {
   id: string;
   city: string;
@@ -6,6 +13,8 @@ export type Branch = {
   email: string;
   hours: string;
   manager: string;
+  image: string;
+  mapsUrl: string;
 };
 
 export const branches: Branch[] = [
@@ -17,6 +26,8 @@ export const branches: Branch[] = [
     email: "jakarta@mudahamanah.co.id",
     hours: "Senin - Sabtu, 08.00 - 17.00 WIB",
     manager: "H. Abdullah Hasan, Lc.",
+    image: branchJakarta,
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Jenderal+Sudirman+Kav.+21+Jakarta",
   },
   {
     id: "bandung",
@@ -26,6 +37,8 @@ export const branches: Branch[] = [
     email: "bandung@mudahamanah.co.id",
     hours: "Senin - Sabtu, 08.30 - 17.00 WIB",
     manager: "Ust. Ridwan Kamaludin",
+    image: branchBandung,
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Asia+Afrika+No.+88+Bandung",
   },
   {
     id: "surabaya",
@@ -35,6 +48,8 @@ export const branches: Branch[] = [
     email: "surabaya@mudahamanah.co.id",
     hours: "Senin - Sabtu, 08.00 - 16.30 WIB",
     manager: "H. Muhammad Iskandar",
+    image: branchSurabaya,
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Pemuda+No.+60+Surabaya",
   },
   {
     id: "yogyakarta",
@@ -44,6 +59,8 @@ export const branches: Branch[] = [
     email: "yogya@mudahamanah.co.id",
     hours: "Senin - Sabtu, 08.30 - 17.00 WIB",
     manager: "Ust. Anwar Sanusi, M.A.",
+    image: branchYogyakarta,
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Malioboro+No.+45+Yogyakarta",
   },
   {
     id: "medan",
@@ -53,6 +70,8 @@ export const branches: Branch[] = [
     email: "medan@mudahamanah.co.id",
     hours: "Senin - Sabtu, 08.00 - 17.00 WIB",
     manager: "H. Yusuf Lubis, S.Ag.",
+    image: branchMedan,
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Diponegoro+No.+30+Medan",
   },
   {
     id: "makassar",
@@ -62,5 +81,7 @@ export const branches: Branch[] = [
     email: "makassar@mudahamanah.co.id",
     hours: "Senin - Sabtu, 08.30 - 17.00 WITA",
     manager: "H. Abdul Rahman Daeng",
+    image: branchMakassar,
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jl.+Sultan+Hasanuddin+No.+12+Makassar",
   },
 ];
