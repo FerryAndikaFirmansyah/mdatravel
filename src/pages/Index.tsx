@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import PackageShowcase from "@/components/PackageShowcase";
+import RecommendationCTA from "@/components/RecommendationCTA";
 import ServiceOverview from "@/components/ServiceOverview";
 import Testimonials from "@/components/Testimonials";
 import AboutUs from "@/components/AboutUs";
@@ -13,6 +14,7 @@ const Index = () => {
       <Navbar />
       <HeroSection />
       <PackageShowcase />
+      <RecommendationCTA />
       <ServiceOverview />
       <Testimonials />
       <AboutUs />
