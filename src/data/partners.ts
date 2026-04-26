@@ -1,32 +1,34 @@
 export type Partner = {
   name: string;
-  description: string;
-  category: string;
+  /** Short label shown inside the logo card */
+  short: string;
+  /** Tailwind text color class for the brand tone */
+  tone: string;
 };
 
 export const hotelPartners: Partner[] = [
-  { name: "Swissôtel Al Maqam Makkah", description: "Bintang 5 • 50m dari Masjidil Haram", category: "Makkah" },
-  { name: "Fairmont Makkah Clock Royal Tower", description: "Bintang 5 • View Ka'bah", category: "Makkah" },
-  { name: "Pullman ZamZam Madinah", description: "Bintang 5 • Depan Masjid Nabawi", category: "Madinah" },
-  { name: "Anwar Al Madinah Mövenpick", description: "Bintang 5 • 100m dari Nabawi", category: "Madinah" },
-  { name: "Hilton Suites Makkah", description: "Bintang 5 • Akses langsung Haram", category: "Makkah" },
-  { name: "Dar Al Taqwa Madinah", description: "Bintang 5 • Pintu King Fahd", category: "Madinah" },
+  { name: "Swissôtel Al Maqam Makkah", short: "Swissôtel", tone: "text-red-600" },
+  { name: "Fairmont Makkah Clock Tower", short: "Fairmont", tone: "text-blue-900" },
+  { name: "Pullman ZamZam Madinah", short: "Pullman", tone: "text-sky-700" },
+  { name: "Anwar Al Madinah Mövenpick", short: "Mövenpick", tone: "text-amber-700" },
+  { name: "Hilton Suites Makkah", short: "Hilton", tone: "text-blue-700" },
+  { name: "Dar Al Taqwa Madinah", short: "Dar Al Taqwa", tone: "text-emerald-700" },
 ];
 
 export const airlinePartners: Partner[] = [
-  { name: "Saudi Arabian Airlines", description: "Direct flight CGK - JED", category: "Full Service" },
-  { name: "Garuda Indonesia", description: "Maskapai resmi BUMN Indonesia", category: "Full Service" },
-  { name: "Emirates", description: "Transit Dubai • Bintang 5 Skytrax", category: "Full Service" },
-  { name: "Qatar Airways", description: "Transit Doha • World's Best Airline", category: "Full Service" },
-  { name: "Etihad Airways", description: "Transit Abu Dhabi", category: "Full Service" },
-  { name: "Turkish Airlines", description: "Transit Istanbul • makanan halal", category: "Full Service" },
+  { name: "Saudi Arabian Airlines", short: "Saudia", tone: "text-emerald-700" },
+  { name: "Garuda Indonesia", short: "Garuda", tone: "text-sky-700" },
+  { name: "Emirates", short: "Emirates", tone: "text-red-600" },
+  { name: "Qatar Airways", short: "Qatar", tone: "text-rose-900" },
+  { name: "Etihad Airways", short: "Etihad", tone: "text-amber-700" },
+  { name: "Turkish Airlines", short: "Turkish", tone: "text-red-700" },
 ];
 
 export const businessPartners: Partner[] = [
-  { name: "Bank Syariah Indonesia", description: "Mitra pembiayaan Umrah syariah", category: "Finance" },
-  { name: "Bank Muamalat", description: "Tabungan Umrah & cicilan ringan", category: "Finance" },
-  { name: "BPKH (Badan Pengelola Keuangan Haji)", description: "Mitra terdaftar resmi", category: "Government" },
-  { name: "Kementerian Agama RI", description: "Penyelenggara Perjalanan Ibadah Umrah berizin", category: "Government" },
-  { name: "Asuransi Sinarmas Syariah", description: "Asuransi perjalanan jamaah", category: "Insurance" },
-  { name: "Telkomsel Haji & Umrah", description: "Paket roaming khusus Tanah Suci", category: "Telecommunication" },
+  { name: "Bank Syariah Indonesia", short: "BSI", tone: "text-emerald-700" },
+  { name: "Bank Muamalat", short: "Muamalat", tone: "text-purple-800" },
+  { name: "BPKH", short: "BPKH", tone: "text-blue-900" },
+  { name: "Kementerian Agama RI", short: "Kemenag", tone: "text-emerald-800" },
+  { name: "Asuransi Sinarmas Syariah", short: "Sinarmas", tone: "text-red-700" },
+  { name: "Telkomsel Haji & Umrah", short: "Telkomsel", tone: "text-red-600" },
 ];
