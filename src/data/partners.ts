@@ -1,34 +1,124 @@
 export type Partner = {
-  name: string;
-  /** Short label shown inside the logo card */
-  short: string;
-  /** Tailwind text color class for the brand tone */
-  tone: string;
+  src: string;
+  alt: string;
+  gradient: {
+    from: string;
+    via: string;
+    to: string;
+  };
 };
 
-export const hotelPartners: Partner[] = [
-  { name: "Swissôtel Al Maqam Makkah", short: "Swissôtel", tone: "text-red-600" },
-  { name: "Fairmont Makkah Clock Tower", short: "Fairmont", tone: "text-blue-900" },
-  { name: "Pullman ZamZam Madinah", short: "Pullman", tone: "text-sky-700" },
-  { name: "Anwar Al Madinah Mövenpick", short: "Mövenpick", tone: "text-amber-700" },
-  { name: "Hilton Suites Makkah", short: "Hilton", tone: "text-blue-700" },
-  { name: "Dar Al Taqwa Madinah", short: "Dar Al Taqwa", tone: "text-emerald-700" },
-];
+export const partners: Partner[] = [
+  {
+    src: "/images/partners/swissotel.jpg",
+    alt: "Swissôtel",
+    gradient: {
+      from: "#E63946",
+      via: "#C1121F",
+      to: "#8B0000",
+    },
+  },
+  {
+    src: "/images/partners/fairmont.jpg",
+    alt: "Fairmont",
+    gradient: {
+      from: "#668CFF",
+      via: "#1D4ED8",
+      to: "#172554",
+    },
+  },
+  {
+    src: "/images/partners/pullman.jpg",
+    alt: "Pullman",
+    gradient: {
+      from: "#38BDF8",
+      via: "#0284C7",
+      to: "#075985",
+    },
+  },
 
-export const airlinePartners: Partner[] = [
-  { name: "Saudi Arabian Airlines", short: "Saudia", tone: "text-emerald-700" },
-  { name: "Garuda Indonesia", short: "Garuda", tone: "text-sky-700" },
-  { name: "Emirates", short: "Emirates", tone: "text-red-600" },
-  { name: "Qatar Airways", short: "Qatar", tone: "text-rose-900" },
-  { name: "Etihad Airways", short: "Etihad", tone: "text-amber-700" },
-  { name: "Turkish Airlines", short: "Turkish", tone: "text-red-700" },
-];
+  // Airlines
+  {
+    src: "/images/partners/saudia-airlines.jpg",
+    alt: "Saudia",
+    gradient: {
+      from: "#34D399",
+      via: "#059669",
+      to: "#065F46",
+    },
+  },
+  {
+    src: "/images/partners/garuda-airlines.jpg",
+    alt: "Garuda Indonesia",
+    gradient: {
+      from: "#38BDF8",
+      via: "#0284C7",
+      to: "#075985",
+    },
+  },
+  {
+    src: "/images/partners/emirates.jpg",
+    alt: "Emirates",
+    gradient: {
+      from: "#F87171",
+      via: "#DC2626",
+      to: "#991B1B",
+    },
+  },
+  {
+    src: "/images/partners/qatar.jpg",
+    alt: "Qatar Airways",
+    gradient: {
+      from: "#FB7185",
+      via: "#BE123C",
+      to: "#881337",
+    },
+  },
 
-export const businessPartners: Partner[] = [
-  { name: "Bank Syariah Indonesia", short: "BSI", tone: "text-emerald-700" },
-  { name: "Bank Muamalat", short: "Muamalat", tone: "text-purple-800" },
-  { name: "BPKH", short: "BPKH", tone: "text-blue-900" },
-  { name: "Kementerian Agama RI", short: "Kemenag", tone: "text-emerald-800" },
-  { name: "Asuransi Sinarmas Syariah", short: "Sinarmas", tone: "text-red-700" },
-  { name: "Telkomsel Haji & Umrah", short: "Telkomsel", tone: "text-red-600" },
+  // Business
+  {
+    src: "/images/partners/bsi.jpg",
+    alt: "Bank Syariah Indonesia",
+    gradient: {
+      from: "#34D399",
+      via: "#059669",
+      to: "#065F46",
+    },
+  },
+  {
+    src: "/images/partners/muamalat.jpg",
+    alt: "Bank Muamalat",
+    gradient: {
+      from: "#C084FC",
+      via: "#9333EA",
+      to: "#581C87",
+    },
+  },
+  {
+    src: "/images/partners/kemenag.jpg",
+    alt: "Kementerian Agama RI",
+    gradient: {
+      from: "#34D399",
+      via: "#059669",
+      to: "#065F46",
+    },
+  },
+  {
+    src: "/images/partners/sinarmas.jpg",
+    alt: "Sinarmas Syariah",
+    gradient: {
+      from: "#F87171",
+      via: "#DC2626",
+      to: "#991B1B",
+    },
+  },
+  {
+    src: "/images/partners/telkomsel.jpg",
+    alt: "Telkomsel",
+    gradient: {
+      from: "#FB7185",
+      via: "#E11D48",
+      to: "#9F1239",
+    },
+  },
 ];

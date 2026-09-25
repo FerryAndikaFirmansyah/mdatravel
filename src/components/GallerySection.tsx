@@ -1,6 +1,12 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { X } from "lucide-react";
+
+import {
+  CoverFlowCarousel,
+  CarouselItem,
+} from "@/components/ui/gallery";
+
 import g1 from "@/assets/gallery-1.jpg";
 import g2 from "@/assets/gallery-2.jpg";
 import g3 from "@/assets/gallery-3.jpg";
@@ -8,89 +14,117 @@ import g4 from "@/assets/gallery-4.jpg";
 import g5 from "@/assets/gallery-5.jpg";
 import g6 from "@/assets/gallery-6.jpg";
 
-const items = [
-  { src: g1, title: "Tawaf di Masjidil Haram", caption: "Keberangkatan jamaah Maret 2025" },
-  { src: g2, title: "Foto Bersama di Masjid Nabawi", caption: "Grup keluarga Bandung" },
-  { src: g3, title: "Sholat Berjamaah di Haram", caption: "Jamaah Premium Februari 2025" },
-  { src: g4, title: "Keberangkatan dari Soekarno-Hatta", caption: "Bersama maskapai mitra" },
-  { src: g5, title: "Manasik Umrah", caption: "Bimbingan intensif sebelum berangkat" },
-  { src: g6, title: "Ziarah Tempat Bersejarah", caption: "City tour Makkah & Madinah" },
+const galleryItems: CarouselItem[] = [
+  {
+    tag: "#SacredJourney",
+    titleLine1: "TAWAF",
+    titleLine2: "MASJIDIL HARAM",
+    desc: "A meaningful spiritual journey as our pilgrims perform Tawaf at the Holy Mosque.",
+    img: g1,
+    ctaText: "View Moment",
+  },
+
+  {
+    tag: "#Madinah",
+    titleLine1: "MASJID NABAWI",
+    titleLine2: "TOGETHER",
+    desc: "Beautiful moments shared by our pilgrims during their visit to the Prophet's Mosque.",
+    img: g2,
+    ctaText: "View Moment",
+  },
+
+  {
+    tag: "#SpiritualJourney",
+    titleLine1: "PRAYER",
+    titleLine2: "IN HARAM",
+    desc: "A peaceful moment of worship and togetherness in the heart of Makkah.",
+    img: g3,
+    ctaText: "View Moment",
+  },
+
+  {
+    tag: "#Departure",
+    titleLine1: "BEGINNING",
+    titleLine2: "THE JOURNEY",
+    desc: "The journey begins as our pilgrims depart from Soekarno-Hatta International Airport.",
+    img: g4,
+    ctaText: "View Moment",
+  },
+
+  {
+    tag: "#Preparation",
+    titleLine1: "UMRAH",
+    titleLine2: "GUIDANCE",
+    desc: "Preparing our pilgrims through practical guidance and meaningful Umrah preparation.",
+    img: g5,
+    ctaText: "View Moment",
+  },
+
+  {
+    tag: "#Exploration",
+    titleLine1: "HOLY SITES",
+    titleLine2: "& HERITAGE",
+    desc: "Exploring historical and meaningful places across Makkah and Madinah.",
+    img: g6,
+    ctaText: "View Moment",
+  },
 ];
 
 const GallerySection = () => {
-  const [open, setOpen] = useState<number | null>(null);
+  const handleGalleryClick = (
+    item: CarouselItem
+  ) => {
+    console.log(
+      "Selected gallery:",
+      item.titleLine1
+    );
+  };
 
   return (
-    <section id="galeri" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section
+      id="galeri"
+      className="relative overflow-hidden bg-background"
+    >
+      {/* Intro */}
+      <div className="container mx-auto px-4 pt-20 pb-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-12"
+          initial={{
+            opacity: 0,
+            y: 20,
+          }}
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+          }}
+          className="mx-auto max-w-3xl text-center"
         >
-          <p className="text-accent font-semibold mb-2 tracking-wider uppercase text-sm">
-            Galeri Kegiatan
+          <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-accent">
+            Gallery
           </p>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground">
-            Momen Spiritual Jamaah Kami
+
+          <h2 className="font-display text-4xl font-bold text-foreground md:text-5xl">
+            Moments of Our Spiritual Journey
           </h2>
-          <p className="text-muted-foreground mt-4">
-            Dokumentasi perjalanan ibadah jamaah Mudah & Amanah Travel ke Tanah Suci.
+
+          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+            Take a glimpse into the meaningful moments
+            shared by our pilgrims throughout their
+            Umrah journey with Mudah & Amanah Travel.
           </p>
         </motion.div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl mx-auto">
-          {items.map((item, i) => (
-            <motion.button
-              key={item.title}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              onClick={() => setOpen(i)}
-              className="group relative overflow-hidden rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 aspect-[4/3] text-left"
-            >
-              <img
-                src={item.src}
-                alt={item.title}
-                loading="lazy"
-                width={1024}
-                height={768}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                <div className="text-background">
-                  <h3 className="font-display font-bold">{item.title}</h3>
-                  <p className="text-xs opacity-90">{item.caption}</p>
-                </div>
-              </div>
-            </motion.button>
-          ))}
-        </div>
       </div>
 
-      {open !== null && (
-        <div
-          className="fixed inset-0 z-50 bg-foreground/90 flex items-center justify-center p-4"
-          onClick={() => setOpen(null)}
-        >
-          <button
-            onClick={() => setOpen(null)}
-            className="absolute top-4 right-4 text-background p-2"
-            aria-label="Tutup"
-          >
-            <X size={32} />
-          </button>
-          <figure className="max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
-            <img src={items[open].src} alt={items[open].title} className="w-full rounded-xl" />
-            <figcaption className="text-background text-center mt-4">
-              <h3 className="font-display font-bold text-xl">{items[open].title}</h3>
-              <p className="opacity-80">{items[open].caption}</p>
-            </figcaption>
-          </figure>
-        </div>
-      )}
+      {/* 3D Gallery */}
+      <CoverFlowCarousel
+        items={galleryItems}
+        sectionLabel="MOMENTS FROM THE HOLY LAND"
+        autoplay={true}
+        autoplayDelay={5000}
+        onCtaClick={handleGalleryClick}
+      />
     </section>
   );
 };

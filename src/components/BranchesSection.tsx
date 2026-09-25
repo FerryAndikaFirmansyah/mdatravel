@@ -12,12 +12,12 @@ const BranchesSection = () => {
           viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto mb-12"
         >
-          <p className="text-accent font-semibold mb-2 tracking-wider uppercase text-sm">Cabang Kami</p>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground">
-            Kantor Cabang di Seluruh Indonesia
+          <p className="text-accent font-semibold mb-2 tracking-wider uppercase text-sm">Our Branch</p>
+          <h2 className="text-4xl md:text-4xl font-display font-bold text-foreground">
+            Our Branch in All Over Indonesia
           </h2>
           <p className="text-muted-foreground mt-4">
-            Kunjungi kantor cabang terdekat. Klik foto untuk membuka lokasi di Google Maps.
+            Visit our nearest branch. Click the photo to open the location on Google Maps.
           </p>
         </motion.div>
 
@@ -51,7 +51,7 @@ const BranchesSection = () => {
                   <div>
                     <h3 className="text-xl font-display font-bold text-background">{branch.city}</h3>
                     <p className="text-[10px] text-background/90 uppercase tracking-wider font-semibold">
-                      Cabang Resmi
+                      Official Branch
                     </p>
                   </div>
                   <span className="bg-background/95 text-primary text-xs font-semibold px-2.5 py-1.5 rounded-lg inline-flex items-center gap-1 shadow-md">
@@ -84,7 +84,7 @@ const BranchesSection = () => {
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex items-center justify-center gap-2 bg-gradient-green text-primary-foreground font-semibold text-sm py-2.5 rounded-lg shadow-green hover:scale-[1.02] transition-transform"
                 >
-                  <MapPin size={16} /> Lihat di Google Maps
+                  <MapPin size={16} /> Show at Google Maps
                 </a>
               </div>
             </motion.article>

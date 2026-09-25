@@ -4,33 +4,33 @@ import { Shield, Plane, Users, BookOpen, Hotel, HeartHandshake } from "lucide-re
 const services = [
   {
     icon: Shield,
-    title: "Legalitas Resmi",
-    desc: "Terdaftar resmi di Kementerian Agama RI dengan izin penyelenggaraan Umrah.",
+    title: "Official Legality",
+    desc: "Officially registered with the Indonesian Ministry of Religious Affairs with a permit to organize Umrah.",
   },
   {
     icon: Plane,
-    title: "Penerbangan Nyaman",
-    desc: "Bekerja sama dengan maskapai terpercaya untuk kenyamanan perjalanan Anda.",
+    title: "Comfortable Flight",
+    desc: "Collaborating with trusted airlines to ensure your travel comfort.",
   },
   {
     icon: Hotel,
-    title: "Hotel Premium",
-    desc: "Akomodasi terbaik di dekat Masjidil Haram dan Masjid Nabawi.",
+    title: "Premium Hotel",
+    desc: "Premium accommodation near Masjidil Haram and Masjid Nabawi.",
   },
   {
     icon: BookOpen,
-    title: "Bimbingan Manasik",
-    desc: "Pelatihan manasik lengkap sebelum keberangkatan bersama ustadz.",
+    title: "Training Guide",
+    desc: "Complete Hajj & Umrah training before departure with experienced religious teachers.",
   },
   {
     icon: Users,
-    title: "Mutawwif Profesional",
-    desc: "Pembimbing ibadah berpengalaman mendampingi selama di Tanah Suci.",
+    title: "Profesional Guide",
+    desc: "Professional Hajj & Umrah guides accompanying you throughout your journey in the Holy Land.",
   },
   {
     icon: HeartHandshake,
-    title: "Layanan Sepenuh Hati",
-    desc: "Customer service 24 jam dan pendampingan penuh dari awal hingga akhir.",
+    title: "Dedicated Service",
+    desc: "24-hour customer service and full support from start to finish.",
   },
 ];
 
@@ -44,9 +44,9 @@ const ServiceOverview = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="text-accent font-semibold mb-2 tracking-wider uppercase text-sm">Layanan Kami</p>
+          <p className="text-accent font-semibold mb-2 tracking-wider uppercase text-sm">Our Service</p>
           <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground">
-            Kenapa Memilih Kami?
+            Why Choose Us?
           </h2>
         </motion.div>
 

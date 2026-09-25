@@ -9,21 +9,21 @@ import PartnersSection from "@/components/PartnersSection";
 import Testimonials from "@/components/Testimonials";
 import AboutUs from "@/components/AboutUs";
 import ContactForm from "@/components/ContactForm";
-import Footer from "@/components/Footer";
+import Footer from "@/components/Footer"
 
 const Index = () => {
   return (
     <div className="min-h-screen">
       <Navbar />
       <HeroSection />
-      <PackageShowcase />
       <RecommendationSection />
-      <ServiceOverview />
+      <PackageShowcase />
       <GallerySection />
+      <AboutUs />
+      <ServiceOverview />
       <BranchesSection />
       <PartnersSection />
       <Testimonials />
-      <AboutUs />
       <ContactForm />
       <Footer />
     </div>
