@@ -1,3 +1,4 @@
+
 "use client";
 
 import { TimelineContent } from "@/components/ui/timeline-animation";
@@ -5,7 +6,7 @@ import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 
-export default function AboutSection3() {
+export default function AboutSection() {
     const sectionRef = useRef<HTMLDivElement>(null);
 
     const revealVariants = {
@@ -47,26 +48,26 @@ export default function AboutSection3() {
             className="bg-background px-4 py-16 md:py-24"
         >
             <div className="mx-auto max-w-6xl">
-                {/* ========================================
-            TOP VISUAL
-        ======================================== */}
+                {/* Visual Utama */}
                 <div className="relative">
-                    {/* Section Label */}
+                    {/* Label Section */}
                     <div className="absolute -top-4 left-0 z-10 flex items-center gap-2 md:top-2">
-                        <span className="animate-pulse text-xl text-accent">✱</span>
+                        <span className="animate-pulse text-xl text-accent">
+                            ✱
+                        </span>
 
                         <TimelineContent
                             as="span"
                             animationNum={0}
                             timelineRef={sectionRef}
                             customVariants={revealVariants}
-                            className="text-xs font-semibold tracking-[0.25em] text-muted-foreground md:text-sm"
+                            className="font-ui text-xs font-semibold tracking-[0.25em] text-muted-foreground md:text-sm"
                         >
-                            ABOUT US
+                            TENTANG KAMI
                         </TimelineContent>
                     </div>
 
-                    {/* Main Image */}
+                    {/* Gambar Utama */}
                     <TimelineContent
                         as="figure"
                         animationNum={1}
@@ -101,9 +102,7 @@ export default function AboutSection3() {
                         </svg>
                     </TimelineContent>
 
-                    {/* ========================================
-              STATS
-          ======================================== */}
+                    {/* Statistik */}
                     <div className="flex flex-wrap items-center justify-between gap-4 py-4 text-sm">
                         <TimelineContent
                             as="div"
@@ -113,23 +112,28 @@ export default function AboutSection3() {
                             className="flex flex-wrap items-center gap-4"
                         >
                             <div className="flex items-center gap-2">
-                                <span className="font-bold text-accent">5+</span>
+                                <span className="font-bold text-accent">
+                                    5+
+                                </span>
                                 <span className="text-muted-foreground">
-                                    Years of Service
+                                    Tahun Pengalaman
                                 </span>
                             </div>
 
-                            <span className="hidden text-border sm:block">|</span>
+                            <span className="hidden text-border sm:block">
+                                |
+                            </span>
 
                             <div className="flex items-center gap-2">
-                                <span className="font-bold text-accent">1,000+</span>
+                                <span className="font-bold text-accent">
+                                    1.000+
+                                </span>
                                 <span className="text-muted-foreground">
-                                    Pilgrims Served
+                                    Jamaah Dilayani
                                 </span>
                             </div>
                         </TimelineContent>
 
-                        {/* Right Stats */}
                         <div className="flex flex-wrap items-center gap-4 lg:flex-col lg:items-end lg:gap-0">
                             <TimelineContent
                                 as="div"
@@ -143,7 +147,7 @@ export default function AboutSection3() {
                                 </span>
 
                                 <span className="text-xs uppercase tracking-wider text-muted-foreground sm:text-sm">
-                                    Departures
+                                    Keberangkatan
                                 </span>
                             </TimelineContent>
 
@@ -154,23 +158,23 @@ export default function AboutSection3() {
                                 customVariants={revealVariants}
                                 className="flex items-center gap-2"
                             >
-                                <span className="font-bold text-accent">4.9/5</span>
+                                <span className="font-bold text-accent">
+                                    4,9/5
+                                </span>
 
                                 <span className="text-xs text-muted-foreground sm:text-sm">
-                                    Customer Satisfaction
+                                    Kepuasan Jamaah
                                 </span>
                             </TimelineContent>
                         </div>
                     </div>
                 </div>
 
-                {/* ========================================
-            MAIN CONTENT
-        ======================================== */}
+                {/* Konten Utama */}
                 <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-                    {/* Left Content */}
+                    {/* Deskripsi Perusahaan */}
                     <div className="md:col-span-2">
-                        <h1 className="mb-8 text-3xl font-semibold leading-[110%] text-foreground sm:text-4xl md:text-5xl">
+                        <h2 className="mb-8 text-3xl font-semibold leading-[110%] text-foreground sm:text-4xl md:text-5xl">
                             <VerticalCutReveal
                                 splitBy="words"
                                 staggerDuration={0.08}
@@ -183,9 +187,9 @@ export default function AboutSection3() {
                                     delay: 0.5,
                                 }}
                             >
-                                A Meaningful Journey, Guided With Care.
+                                Perjalanan Ibadah yang Penuh Makna, dengan Pelayanan Sepenuh Hati.
                             </VerticalCutReveal>
-                        </h1>
+                        </h2>
 
                         <TimelineContent
                             as="div"
@@ -202,10 +206,13 @@ export default function AboutSection3() {
                                 className="text-sm leading-relaxed sm:text-base"
                             >
                                 <p>
-                                    Mudah & Amanah Travel is an Umrah and Hajj travel company
-                                    dedicated to helping Indonesian pilgrims experience a
-                                    comfortable, meaningful, and well-organized journey to the
-                                    Holy Land.
+                                    MDA Wisata Travelindo hadir untuk membantu
+                                    masyarakat merencanakan perjalanan ibadah
+                                    umrah dengan lebih mudah dan terarah. Kami
+                                    memahami bahwa setiap jamaah memiliki
+                                    kebutuhan, anggaran, dan harapan yang
+                                    berbeda dalam mempersiapkan perjalanan ke
+                                    Tanah Suci.
                                 </p>
                             </TimelineContent>
 
@@ -217,16 +224,19 @@ export default function AboutSection3() {
                                 className="text-sm leading-relaxed sm:text-base"
                             >
                                 <p>
-                                    From preparation and departure to your time in Makkah and
-                                    Madinah, our team is committed to providing reliable
-                                    assistance, thoughtful service, and guidance throughout your
-                                    journey.
+                                    Melalui pilihan paket umrah dan fitur
+                                    rekomendasi, calon jamaah dapat menemukan
+                                    pilihan perjalanan yang sesuai dengan
+                                    kebutuhan dan preferensi mereka. Kami
+                                    berkomitmen memberikan informasi yang jelas
+                                    serta membantu proses konsultasi dan
+                                    pendaftaran agar lebih mudah dipahami.
                                 </p>
                             </TimelineContent>
                         </TimelineContent>
                     </div>
 
-                    {/* Right Content */}
+                    {/* Ajakan dan Identitas Perusahaan */}
                     <div className="md:col-span-1">
                         <div className="text-left md:text-right">
                             <TimelineContent
@@ -236,7 +246,7 @@ export default function AboutSection3() {
                                 customVariants={revealVariants}
                                 className="mb-2 text-2xl font-bold text-primary"
                             >
-                                MUDAH & AMANAH
+                                MDA WISATA TRAVELINDO
                             </TimelineContent>
 
                             <TimelineContent
@@ -246,7 +256,7 @@ export default function AboutSection3() {
                                 customVariants={revealVariants}
                                 className="mb-8 text-sm text-muted-foreground"
                             >
-                                Trusted Umrah & Hajj Travel Partner
+                                Sahabat Perjalanan Ibadah Anda
                             </TimelineContent>
 
                             <TimelineContent
@@ -256,21 +266,28 @@ export default function AboutSection3() {
                                 customVariants={revealVariants}
                                 className="mb-6"
                             >
-                                <p className="font-medium text-foreground">
-                                    Ready to begin your journey to the Holy Land?
+                                <p className="font-medium leading-relaxed text-foreground">
+                                    Sudah siap merencanakan perjalanan umrah?
+                                    Temukan paket yang sesuai untuk Anda dan
+                                    keluarga.
                                 </p>
                             </TimelineContent>
 
+                            {/* CTA: gunakan anchor di dalam div agar href tidak menjadi prop TimelineContent */}
                             <TimelineContent
-                                as="a"
+                                as="div"
                                 animationNum={11}
                                 timelineRef={sectionRef}
                                 customVariants={revealVariants}
-                                href="#packages"
-                                className="ml-0 flex w-fit items-center gap-2 rounded-lg border border-primary bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-lg transition-all duration-300 hover:gap-4 hover:bg-primary/90 md:ml-auto"
+                                className="flex"
                             >
-                                EXPLORE OUR PACKAGES
-                                <ArrowRight className="h-4 w-4" />
+                                <a
+                                    href="#packages"
+                                    className="ml-0 flex w-fit items-center gap-2 rounded-lg border border-primary bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-lg transition-all duration-300 hover:gap-4 hover:bg-primary/90 md:ml-auto"
+                                >
+                                    Lihat Paket Umrah
+                                    <ArrowRight className="h-4 w-4" />
+                                </a>
                             </TimelineContent>
                         </div>
                     </div>

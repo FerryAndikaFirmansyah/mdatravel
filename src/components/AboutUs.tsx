@@ -1,7 +1,7 @@
-import AboutSection3 from "@/components/ui/about";
+import AboutSection from "@/components/ui/about";
 
 const AboutUs = () => {
-  return <AboutSection3 />;
+  return <AboutSection />;
 };
 
 export default AboutUs;

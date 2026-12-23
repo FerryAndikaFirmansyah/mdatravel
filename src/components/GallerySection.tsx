@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -16,57 +17,57 @@ import g6 from "@/assets/gallery-6.jpg";
 
 const galleryItems: CarouselItem[] = [
   {
-    tag: "#SacredJourney",
+    tag: "#PerjalananIbadah",
     titleLine1: "TAWAF",
     titleLine2: "MASJIDIL HARAM",
-    desc: "A meaningful spiritual journey as our pilgrims perform Tawaf at the Holy Mosque.",
+    desc: "Momen penuh makna saat jamaah menunaikan ibadah tawaf mengelilingi Ka'bah di Masjidil Haram.",
     img: g1,
-    ctaText: "View Moment",
+    ctaText: "Lihat Momen",
   },
 
   {
-    tag: "#Madinah",
+    tag: "#KotaMadinah",
     titleLine1: "MASJID NABAWI",
-    titleLine2: "TOGETHER",
-    desc: "Beautiful moments shared by our pilgrims during their visit to the Prophet's Mosque.",
+    titleLine2: "BERSAMA",
+    desc: "Momen kebersamaan jamaah saat mengunjungi Masjid Nabawi, salah satu tempat paling istimewa bagi umat Islam.",
     img: g2,
-    ctaText: "View Moment",
+    ctaText: "Lihat Momen",
   },
 
   {
-    tag: "#SpiritualJourney",
-    titleLine1: "PRAYER",
-    titleLine2: "IN HARAM",
-    desc: "A peaceful moment of worship and togetherness in the heart of Makkah.",
+    tag: "#IbadahUmrah",
+    titleLine1: "BERDOA",
+    titleLine2: "DI TANAH SUCI",
+    desc: "Menghadirkan ketenangan dan kekhusyukan dalam setiap doa dan ibadah di Tanah Suci.",
     img: g3,
-    ctaText: "View Moment",
+    ctaText: "Lihat Momen",
   },
 
   {
-    tag: "#Departure",
-    titleLine1: "BEGINNING",
-    titleLine2: "THE JOURNEY",
-    desc: "The journey begins as our pilgrims depart from Soekarno-Hatta International Airport.",
+    tag: "#Keberangkatan",
+    titleLine1: "AWAL",
+    titleLine2: "PERJALANAN",
+    desc: "Langkah pertama menuju perjalanan ibadah yang penuh makna, dimulai dari Bandara Internasional Soekarno-Hatta.",
     img: g4,
-    ctaText: "View Moment",
+    ctaText: "Lihat Momen",
   },
 
   {
-    tag: "#Preparation",
-    titleLine1: "UMRAH",
-    titleLine2: "GUIDANCE",
-    desc: "Preparing our pilgrims through practical guidance and meaningful Umrah preparation.",
+    tag: "#PersiapanUmrah",
+    titleLine1: "BIMBINGAN",
+    titleLine2: "MANASIK UMRAH",
+    desc: "Mempersiapkan jamaah melalui pembekalan dan bimbingan manasik agar lebih siap menjalankan ibadah umrah.",
     img: g5,
-    ctaText: "View Moment",
+    ctaText: "Lihat Momen",
   },
 
   {
-    tag: "#Exploration",
-    titleLine1: "HOLY SITES",
-    titleLine2: "& HERITAGE",
-    desc: "Exploring historical and meaningful places across Makkah and Madinah.",
+    tag: "#WisataReligi",
+    titleLine1: "JEJAK",
+    titleLine2: "SEJARAH ISLAM",
+    desc: "Mengunjungi tempat-tempat bersejarah yang memiliki nilai dan makna dalam perjalanan Islam di Makkah dan Madinah.",
     img: g6,
-    ctaText: "View Moment",
+    ctaText: "Lihat Momen",
   },
 ];
 
@@ -75,7 +76,7 @@ const GallerySection = () => {
     item: CarouselItem
   ) => {
     console.log(
-      "Selected gallery:",
+      "Galeri dipilih:",
       item.titleLine1
     );
   };
@@ -101,30 +102,37 @@ const GallerySection = () => {
           }}
           className="mx-auto max-w-3xl text-center"
         >
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-accent">
-            Gallery
+          <p className="mb-2 font-ui text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+            Galeri Kami
           </p>
 
           <h2 className="font-display text-4xl font-bold text-foreground md:text-5xl">
-            Moments of Our Spiritual Journey
+            Abadikan Momen Ibadah Anda
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Take a glimpse into the meaningful moments
-            shared by our pilgrims throughout their
-            Umrah journey with Mudah & Amanah Travel.
+          <p className="mx-auto mt-4 max-w-2xl font-body text-muted-foreground">
+            Saksikan berbagai momen berharga dan penuh makna
+            yang dilalui para jamaah bersama MDA Wisata
+            Travelindo dalam perjalanan ibadah umrah di Tanah Suci.
           </p>
         </motion.div>
       </div>
 
       {/* 3D Gallery */}
-      <CoverFlowCarousel
-        items={galleryItems}
-        sectionLabel="MOMENTS FROM THE HOLY LAND"
-        autoplay={true}
-        autoplayDelay={5000}
-        onCtaClick={handleGalleryClick}
-      />
+      <motion.div
+        initial={{ opacity: 0, y: 40, scale: 0.97 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+      >
+        <CoverFlowCarousel
+          items={galleryItems}
+          sectionLabel="MOMEN BERHARGA DARI TANAH SUCI"
+          autoplay={true}
+          autoplayDelay={5000}
+          onCtaClick={handleGalleryClick}
+        />
+      </motion.div>
     </section>
   );
 };

@@ -1,6 +1,8 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Send } from "lucide-react";
+import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { useState } from "react";
+import { toast } from "@/hooks/use-toast";
+import { trackWebsiteActivity } from "@/lib/api";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -11,169 +13,221 @@ const ContactForm = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const waMessage = `Assalamualaikum, saya ${formData.name} ingin konsultasi tentang ${formData.package || "paket Umrah"}.\n\nEmail: ${formData.email}\nPesan: ${formData.message}`;
+    const waMessage = `Assalamualaikum, saya ingin berkonsultasi mengenai perjalanan umrah.
+
+Nama: ${formData.name}
+Nomor WhatsApp: ${formData.phone}
+Email: ${formData.email || "-"}
+Paket yang diminati: ${formData.package || "Masih ingin mencari rekomendasi paket"}
+
+Pesan:
+${formData.message || "Saya ingin mendapatkan informasi lebih lanjut mengenai paket umrah."}`;
 
     window.open(
-      `https://wa.me/6281234567890?text=${encodeURIComponent(waMessage)}`,
-      "_blank"
+      `https://wa.me/6282220020063?text=${encodeURIComponent(waMessage)}`,
+      "_blank",
+      "noopener,noreferrer"
     );
+
+    trackWebsiteActivity({
+      kategori: "umum",
+      aksi: "Konsultasi WhatsApp dari Form Kontak",
+      deskripsi: `Calon jamaah "${formData.name}" menghubungi CS melalui WhatsApp.`,
+    });
+
+    toast({
+      title: "Pesan Siap Dikirim!",
+      description: "Anda akan diarahkan ke WhatsApp untuk melanjutkan konsultasi bersama tim kami.",
+    });
   };
 
   return (
-    <section id="contact" className="py-24 bg-cream">
+    <section id="contact" className="bg-cream py-24">
       <div className="container mx-auto px-4">
-        {/* Section Heading */}
+        {/* Judul Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="mb-16 text-center"
         >
-          <p className="text-accent font-semibold mb-2 tracking-wider uppercase text-sm">
-            Start Your Journey
+          <p className="mb-2 font-ui text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+            Kontak Kami
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground">
-            Ready to Begin Your Umrah Journey?
+          <h2 className="font-display text-4xl font-bold text-foreground md:text-5xl">
+            Mari Persiapkan Perjalanan Umrah Anda
           </h2>
 
-          <p className="text-muted-foreground mt-4 max-w-xl mx-auto">
-            Have questions or need help choosing the right package? Talk to
-            our team for a free consultation and personalized assistance.
+          <p className="mx-auto mt-4 max-w-2xl font-body text-muted-foreground">
+            Masih bingung memilih paket umrah yang tepat? Konsultasikan
+            kebutuhan dan anggaran Anda bersama tim kami.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          {/* Form */}
+        <div className="mx-auto grid max-w-5xl gap-12 lg:grid-cols-2">
+          {/* Formulir Konsultasi */}
           <motion.form
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-card rounded-2xl p-8 shadow-lg border border-border space-y-5"
+            className="space-y-5 rounded-2xl border border-border bg-card p-8 shadow-lg"
           >
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">
-                Full Name
+              <h3 className="mb-2 font-display text-2xl font-bold text-foreground">
+                Konsultasi Paket Umrah
+              </h3>
+
+              <p className="mb-6 text-sm leading-relaxed text-muted-foreground">
+                Isi formulir berikut agar kami dapat memahami kebutuhan Anda
+                sebelum melanjutkan konsultasi melalui WhatsApp.
+              </p>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="mb-1.5 block text-sm font-medium text-foreground"
+              >
+                Nama Lengkap
               </label>
 
               <input
+                id="contact-name"
                 type="text"
+                autoComplete="name"
                 required
                 value={formData.name}
                 onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    name: e.target.value,
-                  })
+                  setFormData({ ...formData, name: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-all"
-                placeholder="Enter your full name"
+                className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/30"
+                placeholder="Masukkan nama lengkap Anda"
               />
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-5">
+            <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  WhatsApp Number
+                <label
+                  htmlFor="contact-phone"
+                  className="mb-1.5 block text-sm font-medium text-foreground"
+                >
+                  Nomor WhatsApp
                 </label>
 
                 <input
+                  id="contact-phone"
                   type="tel"
+                  autoComplete="tel"
                   required
                   value={formData.phone}
                   onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      phone: e.target.value,
-                    })
+                    setFormData({ ...formData, phone: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-all"
-                  placeholder="08xxxxxxxxxx"
+                  className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/30"
+                  placeholder="Contoh: 081234567890"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-foreground mb-1.5">
-                  Email Address
+                <label
+                  htmlFor="contact-email"
+                  className="mb-1.5 block text-sm font-medium text-foreground"
+                >
+                  Alamat Email
                 </label>
 
                 <input
+                  id="contact-email"
                   type="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      email: e.target.value,
-                    })
+                    setFormData({ ...formData, email: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-all"
-                  placeholder="you@example.com"
+                  className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/30"
+                  placeholder="nama@email.com"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">
-                Preferred Package
+              <label
+                htmlFor="contact-package"
+                className="mb-1.5 block text-sm font-medium text-foreground"
+              >
+                Paket Umrah yang Diminati
               </label>
 
               <select
+                id="contact-package"
                 value={formData.package}
                 onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    package: e.target.value,
-                  })
+                  setFormData({ ...formData, package: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-all"
+                className="w-full rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/30"
               >
-                <option value="">Select a package</option>
-                <option value="Paket Hemat">
-                  Economy Package - Rp 25.000.000
+                <option value="">Pilih paket atau minta rekomendasi</option>
+                <option value="Paket Hemat - Rp27.999.000">
+                  Paket Hemat — Rp27.999.000
                 </option>
-                <option value="Paket Premium">
-                  Premium Package - Rp 35.000.000
+                <option value="Paket Premium - Rp39.999.000">
+                  Paket Premium — Rp39.999.000
                 </option>
-                <option value="Paket VIP">
-                  VIP Package - Rp 55.000.000
+                <option value="Paket VIP - Rp69.999.000">
+                  Paket VIP — Rp69.999.000
+                </option>
+                <option value="Butuh rekomendasi paket">
+                  Saya membutuhkan rekomendasi paket
                 </option>
               </select>
+
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                Belum menentukan pilihan? Pilih opsi rekomendasi agar Anda
+                dapat berkonsultasi terlebih dahulu.
+              </p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5">
-                Your Message
+              <label
+                htmlFor="contact-message"
+                className="mb-1.5 block text-sm font-medium text-foreground"
+              >
+                Pertanyaan atau Kebutuhan Anda
               </label>
 
               <textarea
+                id="contact-message"
                 rows={4}
                 value={formData.message}
                 onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    message: e.target.value,
-                  })
+                  setFormData({ ...formData, message: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-lg border border-input bg-background text-foreground focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-all resize-none"
-                placeholder="Tell us how we can help you..."
+                className="w-full resize-none rounded-lg border border-input bg-background px-4 py-3 text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/30"
+                placeholder="Ceritakan kebutuhan Anda, misalnya anggaran, durasi perjalanan, atau fasilitas yang diinginkan."
               />
             </div>
 
             <button
               type="submit"
-              className="w-full bg-gradient-gold text-foreground font-bold py-3.5 rounded-lg shadow-gold hover:shadow-xl transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2 text-lg"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-gold py-3.5 text-lg font-bold text-foreground shadow-gold transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
             >
               <Send size={18} />
-              Chat with Us on WhatsApp
+              Konsultasi via WhatsApp
             </button>
+
+            <p className="text-center text-xs leading-relaxed text-muted-foreground">
+              Dengan menekan tombol di atas, Anda akan diarahkan ke WhatsApp
+              untuk melanjutkan konsultasi dengan tim kami.
+            </p>
           </motion.form>
 
-          {/* Contact Info */}
+          {/* Informasi Kontak */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -181,58 +235,96 @@ const ContactForm = () => {
             transition={{ duration: 0.6 }}
             className="flex flex-col justify-center space-y-8"
           >
+            <div>
+              <h3 className="mb-3 font-display text-2xl font-bold text-foreground">
+                Hubungi Tim Kami
+              </h3>
+
+              <p className="max-w-lg leading-relaxed text-muted-foreground">
+                Kami siap membantu menjawab pertanyaan Anda seputar paket
+                umrah, fasilitas perjalanan, persiapan keberangkatan, hingga
+                proses pendaftaran jamaah.
+              </p>
+            </div>
+
             {[
               {
                 icon: Phone,
-                label: "Phone / WhatsApp",
-                value: "+62 812-2000-4273",
-                href: "tel:+6281220004273",
+                label: "Telepon dan WhatsApp",
+                value: "+62 822-2002-0063",
+                href: "https://wa.me/6282220020063",
+                external: true,
               },
               {
                 icon: Mail,
-                label: "Email",
+                label: "Alamat Email",
                 value: "info@mudahdanamanah.com",
                 href: "mailto:info@mudahdanamanah.com",
+                external: false,
               },
               {
                 icon: MapPin,
-                label: "Our Office",
-                value: "WTC Matahari Ruko Jl.Raya Serpong No.906",
-                href: "#",
+                label: "Alamat Kantor",
+                value: "WTC Matahari, Ruko Jl. Raya Serpong No. 906",
+                href: "#contact",
+                external: false,
               },
-            ].map((contact) => (
-              <a
-                key={contact.label}
-                href={contact.href}
-                className="flex items-start gap-5 group"
-              >
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-gradient-gold group-hover:shadow-gold transition-all duration-300 flex-shrink-0">
-                  <contact.icon className="w-6 h-6 text-primary group-hover:text-foreground transition-colors" />
-                </div>
+            ].map((contact) => {
+              const Icon = contact.icon;
 
-                <div>
-                  <p className="text-sm text-muted-foreground">
-                    {contact.label}
-                  </p>
+              return (
+                <a
+                  key={contact.label}
+                  href={contact.href}
+                  {...(contact.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="group flex items-start gap-5"
+                >
+                  <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-all duration-300 group-hover:bg-gradient-gold group-hover:shadow-gold">
+                    <Icon className="h-6 w-6 text-primary transition-colors group-hover:text-foreground" />
+                  </div>
 
-                  <p className="text-foreground font-semibold mt-0.5">
-                    {contact.value}
-                  </p>
-                </div>
-              </a>
-            ))}
+                  <div>
+                    <p className="text-sm text-muted-foreground">
+                      {contact.label}
+                    </p>
 
-            {/* Operating Hours */}
-            <div className="bg-gradient-green rounded-2xl p-8 text-primary-foreground mt-4">
-              <h3 className="font-display text-2xl font-bold mb-2">
-                Our Service Hours
+                    <p className="mt-0.5 font-semibold text-foreground">
+                      {contact.value}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
+
+            {/* Jam Operasional */}
+            <div className="mt-4 rounded-2xl bg-gradient-green p-8 text-primary-foreground">
+              <h3 className="mb-3 font-display text-2xl font-bold">
+                Jam Layanan
               </h3>
 
-              <div className="space-y-2 text-primary-foreground/80 text-sm">
-                <p>Monday – Friday: 08:00 – 17:00 WIB</p>
-                <p>Saturday: 08:00 – 15:00 WIB</p>
-                <p>Sunday & Public Holidays: Closed</p>
+              <div className="space-y-2 text-sm text-primary-foreground/80">
+                <div className="flex items-center justify-between gap-4">
+                  <span>Senin - Jumat</span>
+                  <span className="font-medium">09.00 - 17.00 WIB</span>
+                </div>
+
+                <div className="flex items-center justify-between gap-4">
+                  <span>Sabtu</span>
+                  <span className="font-medium">Tutup</span>
+                </div>
+
+                <div className="flex items-center justify-between gap-4">
+                  <span>Minggu dan Tanggal Merah</span>
+                  <span className="font-medium">Tutup</span>
+                </div>
               </div>
+
+              <p className="mt-5 border-t border-primary-foreground/15 pt-4 text-sm leading-relaxed text-primary-foreground/80">
+                Punya pertanyaan tentang perjalanan umrah Anda? Hubungi kami
+                selama jam layanan untuk mendapatkan informasi lebih lanjut.
+              </p>
             </div>
           </motion.div>
         </div>

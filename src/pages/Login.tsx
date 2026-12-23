@@ -1,26 +1,81 @@
+
 import heroImage from "@/assets/hero-mecca.jpg";
 import logo from "@/assets/logo.png";
 import { toast } from "@/hooks/use-toast";
+import { loginUser } from "@/lib/api";
+import { isAdminRole, setAuthSession } from "@/lib/auth";
 import { motion } from "framer-motion";
-import { ArrowLeft, Eye, EyeOff, Lock, LogIn, Mail } from "lucide-react";
+import {
+  ArrowLeft,
+  Eye,
+  EyeOff,
+  Lock,
+  LogIn,
+  Mail,
+} from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Login = () => {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
     remember: false,
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    toast({
-      title: "Selamat datang kembali!",
-      description:
-        "Fitur login akan segera aktif. Tampilan ini masih demo frontend.",
-    });
+
+    if (loading) return;
+
+    try {
+      setLoading(true);
+
+      // Menghubungkan frontend dengan API backend
+      const response = await loginUser({
+        email: formData.email,
+        password: formData.password,
+      });
+
+      const { user, token } = response.data;
+
+      // Simpan token dan data pengguna via auth helper
+      setAuthSession(user, token, formData.remember);
+
+      toast({
+        title: "Login Berhasil!",
+        description: `Selamat datang kembali, ${user.fullName}.`,
+      });
+
+      // Redirect berdasarkan role pengguna:
+      // Pelanggan tetap di halaman home dengan tambahan section status pendaftaran
+      if (isAdminRole(user.role)) {
+        navigate("/admin/dashboard");
+      } else {
+        navigate("/", { state: { scrollToStatus: true } });
+      }
+
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : (error as { message?: string })?.message ||
+          "Email atau kata sandi tidak sesuai.";
+
+      toast({
+        title: "Login Gagal!",
+        description: message,
+        variant: "destructive",
+      });
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -33,19 +88,23 @@ const Login = () => {
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-foreground/70 via-foreground/60 to-foreground/85" />
+
         <Link to="/" className="relative z-10 flex items-center gap-3">
           <img src={logo} alt="logo" className="h-11 w-11 object-contain" />
           <span className="text-xl font-display font-bold text-primary-foreground">
             Mudah &amp; Amanah
           </span>
         </Link>
+
         <div className="relative z-10">
           <p className="text-gold font-display text-lg mb-3">
             بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
           </p>
           <h2 className="text-4xl font-display font-bold text-primary-foreground leading-tight mb-4">
             Selamat Datang
-            <span className="block text-gradient-gold">Jamaah Terhormat</span>
+            <span className="block text-gradient-gold">
+              Jamaah Terhormat
+            </span>
           </h2>
           <p className="text-primary-foreground/80 max-w-md">
             Masuk ke akun Anda untuk mengelola pendaftaran, memantau jadwal
@@ -84,6 +143,7 @@ const Login = () => {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Email */}
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Email
@@ -93,6 +153,7 @@ const Login = () => {
                 <input
                   type="email"
                   required
+                  autoComplete="email"
                   value={formData.email}
                   onChange={(e) =>
                     setFormData({ ...formData, email: e.target.value })
@@ -103,6 +164,7 @@ const Login = () => {
               </div>
             </div>
 
+            {/* Password */}
             <div>
               <label className="block text-sm font-medium text-foreground mb-1.5">
                 Kata Sandi
@@ -112,6 +174,7 @@ const Login = () => {
                 <input
                   type={showPassword ? "text" : "password"}
                   required
+                  autoComplete="current-password"
                   value={formData.password}
                   onChange={(e) =>
                     setFormData({ ...formData, password: e.target.value })
@@ -130,6 +193,7 @@ const Login = () => {
               </div>
             </div>
 
+            {/* Remember me */}
             <div className="flex items-center justify-between text-sm">
               <label className="flex items-center gap-2 text-muted-foreground cursor-pointer">
                 <input
@@ -142,17 +206,29 @@ const Login = () => {
                 />
                 Ingat saya
               </label>
+
               <a href="#" className="text-primary font-medium hover:underline">
                 Lupa kata sandi?
               </a>
             </div>
 
+            {/* Submit */}
             <button
               type="submit"
-              className="w-full bg-gradient-gold text-foreground font-bold py-3.5 rounded-lg shadow-gold hover:shadow-xl transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2 text-lg"
+              disabled={loading}
+              className="w-full bg-gradient-gold text-foreground font-bold py-3.5 rounded-lg shadow-gold hover:shadow-xl transition-all duration-300 hover:scale-[1.02] flex items-center justify-center gap-2 text-lg disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
             >
-              <LogIn size={18} />
-              Masuk
+              {loading ? (
+                <>
+                  <span className="w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                  Memproses...
+                </>
+              ) : (
+                <>
+                  <LogIn size={18} />
+                  Masuk
+                </>
+              )}
             </button>
           </form>
 
